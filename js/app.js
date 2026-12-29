@@ -19,6 +19,7 @@ const chipsHtml = a => a.map((x, j) => `<span class="chip" style="--i:${j}">${es
 /* image container: shows a placeholder letter until/unless the image loads */
 const box = (src, alt, label, cls = '') =>
   `<figure class="ph ${cls}">${label ? `<span class="ph-i">${esc(label)}</span>` : ''}${src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">` : ''}</figure>`;
+const coverBox = (p, cls = '') => p.image ? box(p.image, p.name, ini(p.name), cls) : `<figure class="ph ${cls}">${PoxMark.cover(p.id, p.category)}</figure>`;
 const projectUrl = p => `project.html?id=${encodeURIComponent(p.id)}`;
 const getMaintainers = (p, maintainers = []) => {
   const names = Array.isArray(p.maintainers) ? p.maintainers
@@ -76,7 +77,8 @@ function ctaAttrs(a, c) {
 }
 
 function renderChrome(site) {
-  $('#logo').src = site.logo;
+  $('#logo').innerHTML = PoxMark.svg();
+  $('#brand').addEventListener('pointerenter', () => PoxMark.play($('#logo svg')));
   $('#brandName').textContent = site.name;
   $('#brand').href = link('#home');
   $('#links').innerHTML = site.navigation.map(n => `<a class="nav-link" href="${esc(link(n.target))}">${esc(n.label)}</a>`).join('');
@@ -118,9 +120,10 @@ function renderChrome(site) {
         <a class="btn don" href="${esc(dn.url)}"${ea(dn.url)}>${esc(dn.label)}</a>
       </div>
     </div>
-    <div class="f-word rv" style="--d:.1s" aria-hidden="true">${[...site.name].map(c => `<span class="pox-letter">${esc(c)}</span>`).join('')}</div>
+    <div class="f-word rv" id="fWord" style="--d:.1s">${PoxMark.svg()}<span aria-hidden="true">${esc(site.name)}</span></div>
     <div class="f-bottom"><span>© ${new Date().getFullYear()} ${esc(site.name)}</span><span>${esc(site.footer.note)}</span></div>
   </div>`;
+  $('#fWord').addEventListener('pointerenter', () => PoxMark.play($('#fWord svg')));
 }
 
 /* ---------- devices ---------- */
@@ -147,37 +150,38 @@ function projectsForDevice(d, projects) {
 function renderDevices(devices, projects) {
   const heading = home ? 'h2' : 'h1';
   const renderList = devs => devs.map((d, i) => {
-    const label = `${d.name} (${d.codename})`, found = projectsForDevice(d, projects);
-    return `<article class="row rv" style="--d:${i * .1}s" tabindex="0">
-      <span class="name">${esc(d.name)}</span>
-      <div class="reveal"><div class="rin"><div class="panel">
-        <div class="device-art" aria-hidden="true"><div class="device-phone"><div class="device-screen"></div><div class="device-camera"></div></div></div>
-        <div class="info">
-          <p class="device-meta"><span>Supported</span><span>${esc(d.manufacturer)}</span><span>${esc(d.codename)}</span></p>
-          <p class="k">${found.length ? `${found.length} POX project${found.length > 1 ? 's' : ''} for this device` : 'Projects for this device'}</p>
-          ${found.length
-            ? `<nav class="social-links" aria-label="Projects for ${esc(d.name)}">${found.map(p => `<a class="social-link" href="${projectUrl(p)}">${esc(p.name)} <span aria-hidden="true">→</span></a>`).join('')}</nav>`
-            : '<p class="device-empty">No project lists this device yet.</p>'}
-          <a class="device-link" href="request.html?device=${encodeURIComponent(label)}">Request a project for this device <span aria-hidden="true">↗</span></a>
-        </div>
-      </div></div></div>
+    const label = `${d.name} (${d.codename})`, found = projectsForDevice(d, projects), top = found.slice(0, 4);
+    return `<article class="dev rv" style="--d:${i * .1}s">
+      <div class="dev-phone" aria-hidden="true">${PoxMark.svg()}</div>
+      <div class="dev-info">
+        <p class="dev-code">${esc(d.manufacturer)} / ${esc(d.codename)}</p>
+        <h3 class="dev-name">${esc(d.name)}</h3>
+        ${found.length
+          ? `<nav class="dev-links" aria-label="Projects for ${esc(d.name)}">${top.map(p => `<a href="${projectUrl(p)}">${esc(p.name)}</a>`).join('')}</nav>
+${found.length > top.length ? `<a class="btn req" href="projects.html?device=${encodeURIComponent(d.codename)}">See all ${found.length} <span class="arr" aria-hidden="true">→</span></a>` : ''}`
+          : '<p class="device-empty">No project lists this device yet.</p>'}
+        <a class="device-link" href="request.html?device=${encodeURIComponent(label)}">Request something for it</a>
+      </div>
     </article>`;
   }).join('');
 
   $('#devicesWrap').innerHTML = `<div class="section-head rv">
-    <p class="eyebrow">Built for your daily driver</p>
-    <${heading} id="devicesTitle">Supported devices.</${heading}>
-    <p>Hover a device to see every POX project that supports it.</p>
+        <${heading} id="devicesTitle">Supported devices.</${heading}>
+    <p>Pick your phone to see what POX builds for it.</p>
     ${home ? '<a class="device-link" href="devices.html">Explore all devices <span aria-hidden="true">↗</span></a>' : ''}
   </div>
-  <div class="dev-filter-bar rv" id="devFilterBar">
+  <div class="dev-filter-bar rv" id="devFilterBar"${home ? ' hidden' : ''}>
     <button class="pj-filter-btn active" type="button" data-dev="all">All Devices (${devices.length})</button>
     <button class="pj-filter-btn" type="button" data-dev="specific">Device-Specific</button>
     <button class="pj-filter-btn" type="button" data-dev="generic">Generic (Universal)</button>
     <button class="pj-filter-btn" type="button" data-dev="begonia">Xiaomi (begonia)</button>
     <button class="pj-filter-btn" type="button" data-dev="m20lte">Samsung (m20lte)</button>
   </div>
-  <div class="list" id="devicesList">${renderList(devices)}</div>`;
+  <div class="devs" id="devicesList">${renderList(devices)}</div>`;
+  $('#devicesList').addEventListener('pointerover', e => {
+    const dev = e.target.closest('.dev');
+    if (dev && !dev.contains(e.relatedTarget)) PoxMark.play($('.dev-phone svg', dev));
+  });
 
   const filterBar = $('#devFilterBar'), listEl = $('#devicesList');
   if (filterBar && listEl) {
@@ -204,7 +208,7 @@ function renderRows(projects, L, maintainers) {
     <article class="row rv" style="--d:${i * .1}s" tabindex="0">
       <div class="row-head"><span class="name">${esc(p.name)}</span>${p.version ? `<span class="v-tag sm">${esc(p.version)}</span>` : ''}</div>
       <div class="reveal"><div class="rin"><div class="panel">
-        ${box(p.image, p.name, ini(p.name), 'pimg')}
+        ${coverBox(p, 'pimg')}
         <div class="info">
           <p>${esc(p.description)}</p>
           ${getMaintainers(p, maintainers).length ? `
@@ -234,7 +238,7 @@ function renderPicker(projects, L, maintainers) {
   wheel.style.setProperty('--chars', Math.max(...projects.map(p => [...p.name].length)));
   const showDetail = i => {
     const p = projects[i];
-    det.innerHTML = `${box(p.image, p.name, ini(p.name), 'pimg')}<p class="pd-desc">${esc(p.description)}</p>
+    det.innerHTML = `${coverBox(p, 'pimg')}<p class="pd-desc">${esc(p.description)}</p>
       ${getMaintainers(p, maintainers).length ? `
       <div class="pd-m">
         <span class="pm-lbl">${esc(L.maintainer || 'Maintainer')}:</span>
@@ -284,7 +288,7 @@ function renderPicker(projects, L, maintainers) {
   const snapLater = () => { clearTimeout(snapT); snapT = setTimeout(() => { target = Math.round(target); kick(); }, 140); };
 
   wheel.addEventListener('wheel', e => {
-    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; /* keep pinch-zoom and horizontal scroll working */
+    if (!wheel.contains(document.activeElement) || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; /* keep pinch-zoom and horizontal scroll working */
     e.preventDefault();
     const dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
     target += Math.max(-1.5, Math.min(1.5, dy / (ih * 1.1)));
@@ -334,6 +338,13 @@ function renderHome({ site, projects, maintainers, devices }) {
   $('#title').innerHTML = [...site.name].map((c, i) =>
     `<span class="pox-letter" aria-hidden="true"><i style="--i:${i}">${esc(c)}</i></span>`).join('');
   type($('#subtitle'), site.subtitle);
+  const mark = $('#heroMark');
+  mark.innerHTML = PoxMark.svg();
+  const playMark = () => PoxMark.play($('svg', mark));
+  setTimeout(playMark, 900);
+  mark.addEventListener('pointerenter', playMark);
+  mark.addEventListener('click', playMark);
+  $('#heroDevices').innerHTML = devices.map((d, i) => `<a class="btn ${['mint', 'coral', 'light'][i % 3]}" href="projects.html?device=${encodeURIComponent(d.codename)}">${esc(d.name)}</a>`).join('');
 
   /* Social links come from site.json; entries without a valid URL are skipped. */
   const socials = (site.socials || []).map(s => ({ label: s.label, url: socialUrl(s.url || '') })).filter(s => s.label && s.url);
@@ -384,6 +395,7 @@ function renderProjectsPage({ site, projects, maintainers }) {
     const latestDate = p.changelog && p.changelog[0] ? p.changelog[0].date : null;
     return `
     <article class="pj-card ${isRow ? 'pj-row-card' : 'pj-grid-card'} rv">
+      ${coverBox(p, 'pj-cover')}
       <div class="pj-card-head">
         <div class="pj-card-meta">
           ${p.category ? `<span class="pj-cat-badge">${esc(p.category)}</span>` : ''}
@@ -415,8 +427,7 @@ function renderProjectsPage({ site, projects, maintainers }) {
     <div class="pj-page">
       <section class="pj-hero">
         <div class="pj-hero-inner rv">
-          <p class="eyebrow">POX Ecosystem</p>
-          <h1>${esc(L.allProjects || 'All Projects')}.</h1>
+                    <h1>${esc(L.allProjects || 'All Projects')}.</h1>
           <p>Explore custom Linux kernels, Android system managers, CLI toolsets, and device trees built for daily-driver stability.</p>
         </div>
       </section>
@@ -534,6 +545,10 @@ function renderProjectsPage({ site, projects, maintainers }) {
     watch(grid);
   }
 
+  const wanted = new URLSearchParams(location.search).get('device');
+  const wantedBtn = wanted && $$('.pj-filter-btn', devBar).find(b => b.dataset.device === wanted);
+  if (wantedBtn) setTimeout(() => { wantedBtn.click(); $('#allProjectsSection').scrollIntoView(); });
+
   if (devBar) {
     devBar.addEventListener('click', e => {
       const btn = e.target.closest('.pj-filter-btn');
@@ -579,7 +594,7 @@ function renderProject({ site, projects, maintainers }) {
       <a class="btn coral" href="${esc(p.github)}" target="_blank" rel="noopener noreferrer">${esc(L.github)} <span class="arr">↗</span></a>
     </div>
     ${maintainerRowHtml(p, maintainers, L.maintainer || 'Maintainer')}
-    ${box(p.image, p.name, ini(p.name), 'cover rv')}
+    ${coverBox(p, 'cover rv')}
     <div class="sec rv"><p class="d-desc">${esc(p.description)}</p></div>
     <div class="sec rv d-meta-grid">
       ${pms.length ? `

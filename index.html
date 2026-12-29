@@ -4,17 +4,17 @@
 <title>POX</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="assets/poxlogo.png">
+<link rel="icon" type="image/svg+xml" href="assets/pox-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body data-page="home" data-theme="indigo">
 <div class="pblur" aria-hidden="true"><i class="tint"></i><i></i><i></i><i></i><i></i><i></i></div>
 <header class="header" id="header">
   <nav class="nav">
-    <a class="brand" id="brand" href="#home"><img id="logo" alt="POX logo"><span id="brandName">POX</span></a>
+    <a class="brand" id="brand" href="#home"><span id="logo"></span><span id="brandName">POX</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="links" aria-label="Open navigation">Menu <span aria-hidden="true">+</span></button>
         <div class="links" id="links"></div>
     <div class="ctas">
@@ -26,9 +26,11 @@
 
 <main id="main">
   <section class="slide hero" id="home" data-theme="indigo">
+    <button class="hero-mark" id="heroMark" type="button" aria-label="Play the POX boot animation"></button>
     <div class="hero-inner" id="heroInner">
       <h1 class="title" id="title" aria-label="POX"></h1>
       <p class="sub" id="subtitle"></p>
+      <nav class="hero-devices" id="heroDevices" aria-label="Find projects for your device"></nav>
       <nav class="hero-socials" id="heroSocials" aria-label="POX on social media" hidden></nav>
     </div>
   </section>
@@ -46,7 +48,7 @@
   </section>
 
   <section class="slide" id="maintainers" data-theme="mint">
-    <div class="wrap"><div class="section-head rv"><p class="eyebrow">The people behind POX</p><h2>Our maintainers.</h2><p>Meet the people keeping the project moving.</p></div><div class="mstack" id="mlist"></div></div>
+    <div class="wrap"><div class="section-head rv"><h2>Our maintainers.</h2><p>Meet the people keeping the project moving.</p></div><div class="mstack" id="mlist"></div></div>
   </section>
 </main>
 
@@ -61,6 +63,7 @@
   <input type="text" name="device">
   <textarea name="message"></textarea>
 </form>
-<script src="js/app.js?v=13"></script>
+<script src="js/mark.js?v=20"></script>
+<script src="js/app.js?v=20"></script>
 </body>
 </html>

@@ -89,18 +89,18 @@ try {
     await command('browsingContext.setViewport', { context, viewport: { width, height: 900 } });
     await visit('/index.html');
     assert.equal(await evaluate(`document.querySelector('#aboutus').nextElementSibling.id`), 'devices');
-    assert.equal(await evaluate(`document.querySelectorAll('#devices .row').length`), 2);
+    assert.equal(await evaluate(`document.querySelectorAll('#devices .dev').length`), 2);
     assert.equal(await evaluate(`document.querySelectorAll('.device-card, .mx').length`), 0, 'old card markup remains');
     assert.equal(await evaluate(`document.querySelectorAll('.mp').length`), 4);
     assert.equal(await evaluate(`document.querySelectorAll('.mp .mdesc').length`), 4);
     // Device rows list every project whose supportedPhones mention the device name or codename.
-    const projectsFor = async i => evaluate(`JSON.stringify([...document.querySelectorAll('#devices .row')[${i}].querySelectorAll('.social-link')].map(a => a.textContent.replace(' →', '').trim()))`);
+    const projectsFor = async i => evaluate(`JSON.stringify([...document.querySelectorAll('#devices .dev')[${i}].querySelectorAll('.dev-links a')].map(a => a.textContent.replace(' →', '').trim()))`);
     assert.deepEqual(JSON.parse(await projectsFor(0)), ['POX OS', 'POX CAMERA']);
     assert.deepEqual(JSON.parse(await projectsFor(1)), ['POX KERNEL']);
-    assert.equal(await evaluate(`document.querySelector('#devices .row .social-link').getAttribute('href')`), 'project.html?id=pox-os');
-    for (const sel of ['#devices .row', '.mp'])
+    assert.equal(await evaluate(`document.querySelector('#devices .dev .dev-links a').getAttribute('href')`), 'project.html?id=pox-os');
+    for (const sel of ['#devices .dev', '.mp'])
       assert.equal(await evaluate(`getComputedStyle(document.querySelector('${sel}')).borderTopWidth`), '0px', `${sel} has a border`);
-    for (const sel of ['#devices .row', '.mp'])
+    for (const sel of ['#devices .dev', '.mp'])
       assert.equal(await evaluate(`getComputedStyle(document.querySelector('${sel}')).backgroundColor`), 'rgba(0, 0, 0, 0)', `${sel} has a background`);
     if (width > 900) {
       // Collapsed: names are rotated and details hidden. Hover: panel widens, name straightens, profile appears.
@@ -134,7 +134,7 @@ try {
     }
     await visit('/devices.html');
     assert.equal(await evaluate(`document.querySelector('h1').textContent`), 'Supported devices.');
-    assert.equal(await evaluate(`document.querySelectorAll('.row').length`), 2);
+    assert.equal(await evaluate(`document.querySelectorAll('.dev').length`), 2);
     assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), true);
     await visit('/request.html?device=Redmi%20Note%208%20Pro%20(begonia)');
     assert.equal(await evaluate(`document.querySelector('#device').value`), 'Redmi Note 8 Pro (begonia)');

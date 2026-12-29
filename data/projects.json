@@ -33,7 +33,7 @@
         "command": "adb reboot"
       }
     ],
-    "image": "assets/projects/pox-begonia-kernel/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Rock Editions Matrix (Granite, Obsidian, Onyx)",
@@ -131,7 +131,7 @@
         "command": "adb reboot"
       }
     ],
-    "image": "assets/projects/pox-m20lte-kernel/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Exynos 7885 Tuning",
@@ -209,7 +209,7 @@
         "instruction": "Choose your desired profile (Balanced, Gaming, or Battery Saver) and manage custom CPU governor parameters."
       }
     ],
-    "image": "assets/projects/pox-kernel-manager/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Dual Mode Operation",
@@ -288,7 +288,7 @@
         "instruction": "Tap to toggle or long-press the tile to open the hardware intensity slider for the MT6360 PMIC LED driver."
       }
     ],
-    "image": "assets/projects/begotorch/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Native TileService",
@@ -347,7 +347,7 @@
         "command": "git clone https://github.com/POX-project/bego-docs.git && cd bego-docs && npx serve ."
       }
     ],
-    "image": "assets/projects/bego-docs/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Comprehensive Flashing Guides",
@@ -410,7 +410,7 @@
         "instruction": "Inspect the generated markdown report with statistical delta comparisons against baseline builds."
       }
     ],
-    "image": "assets/projects/pox-begonia-kernel-benchmark/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Multi-Subsystem Verification Matrix",
@@ -469,7 +469,7 @@
         "command": "source build/envsetup.sh && lunch lineage_begonia-userdebug && mka bacon"
       }
     ],
-    "image": "assets/projects/android_vendor_redmi_begonia/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Canonical LineageOS / AOSP Structure",
@@ -533,7 +533,7 @@
         "instruction": "Reboot to system and verify that your Baseband Version and IMEI numbers are correctly populated under Settings."
       }
     ],
-    "image": "assets/projects/pox-imei-fixer/cover.png",
+    "image": "",
     "features": [
       {
         "title": "NVRAM & NVDATA Restoration",
@@ -597,7 +597,7 @@
         "command": "fastboot reboot recovery"
       }
     ],
-    "image": "assets/projects/orangefox-begonia-build/cover.png",
+    "image": "",
     "features": [
       {
         "title": "OrangeFox 12.1 Minimal Manifest",
@@ -662,7 +662,7 @@
         "command": "mka recoveryimage"
       }
     ],
-    "image": "assets/projects/device_xiaomi_begonia-orangefox/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Unified Begonia & Begoniain Hardware Target",
@@ -729,7 +729,7 @@
         "instruction": "Install the cloned APK. Each clone runs with its own Linux UID, isolated data storage, and separate app credentials."
       }
     ],
-    "image": "assets/projects/CloniX/cover.png",
+    "image": "",
     "features": [
       {
         "title": "True First-Class OS Citizen",
@@ -801,7 +801,7 @@
         "instruction": "Record high-bitrate 4K video or capture 14-bit uncompressed RAW DNG stills."
       }
     ],
-    "image": "assets/projects/commix/cover.png",
+    "image": "",
     "features": [
       {
         "title": "C++20 Aether SIMD DSP Engine",
@@ -869,7 +869,7 @@
         "instruction": "Configure power tweaks, monitor thermal throttles, or export full diagnostic logs for support."
       }
     ],
-    "image": "assets/projects/toolbox/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Hardware Sensor Auditing",
@@ -942,7 +942,7 @@
         "instruction": "Adjust island width, height, notch offset, and enable interactive gesture controls."
       }
     ],
-    "image": "assets/projects/disland/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Glanceable Floating Capsule",
@@ -1018,7 +1018,7 @@
         "command": "python -m tsf.app"
       }
     ],
-    "image": "assets/projects/android-test-suite/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Asynchronous Subsystem Auditing",
@@ -1083,7 +1083,7 @@
         "command": "adb sideload bootanimation-flashable.zip"
       }
     ],
-    "image": "assets/projects/bootanimation-tool/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Resolution & FPS Rescaling",
@@ -1147,7 +1147,7 @@
         "command": "./romtool repack --input extracted/ --output custom-rom.zip"
       }
     ],
-    "image": "assets/projects/romtool/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Native Go Speed",
@@ -1212,7 +1212,7 @@
         "command": "adb pull /sdcard/POX_Logs_Archive.tar.gz"
       }
     ],
-    "image": "assets/projects/poxlogsdumper/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Complete Recovery Log Dump",
