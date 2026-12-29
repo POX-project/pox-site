@@ -8,7 +8,8 @@ Everything a Redmi Note 8 Pro shows before the lock screen, drawn from the POX m
 
 ```sh
 adb exec-out su -c 'cat /dev/block/by-name/logo' > stock.bin      # keep this: it is your way back
-python3 build.py --logo-bin stock.bin --out out                   # needs python3-cairo and Pillow
+pip install -r requirements.txt                                   # and a GPU: the mark is rendered in 3D
+python3 build.py --logo-bin stock.bin --out out
 python3 check.py stock.bin out
 ```
 
@@ -16,6 +17,10 @@ python3 check.py stock.bin out
 |---|---|
 | `logo.bin` | `fastboot flash logo logo.bin`. Unlocked bootloader only: the certificates no longer match the pictures. |
 | `bootanimation.zip`, `shutdownanimation.zip` | `/product/media/` in the ROM image |
-| `bootanimation-poxhub.zip` | Installing through POX Hub, which only accepts an interruptible loop |
+| `bootanimation-poxhub.zip` | Installing through POX Hub, which only accepts an interruptible loop. From the ready-made one: `build.py --hub dist/bootanimation.zip` |
+
+`studio.py` renders the mark (light, bevels, glow), `motion.py` moves it, `screens.py` draws the 60 bootloader pictures.
+
+**Fastboot text.** `lk_text.py` changes the words the bootloader itself prints, in a copy of your own `lk` dump. Nothing here flashes it, and it has not been tried on a phone: a bad `lk` stops the phone before fastboot. Read the note at the top of the file first.
 
 `logo.bin` is not kept here because it is built from your own phone's partition. Font: Kode Mono, SIL OFL 1.1.

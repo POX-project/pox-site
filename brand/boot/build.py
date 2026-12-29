@@ -1,44 +1,27 @@
 #!/usr/bin/env python3
-"""Draw the POX boot picture and bootanimation. Needs python3-cairo and Pillow.
+"""Render the POX boot picture and animations. Needs a GPU and: pip install -r requirements.txt
 
-  build.py [--size 1080x2340] [--out DIR]           picture + bootanimation.zip
+  build.py [--size 1080x2340] [--out DIR]           picture + bootanimation.zip + shutdownanimation.zip
   build.py --logo-bin STOCK.bin [...]               also write logo.bin from your own MediaTek logo dump
+  build.py --hub bootanimation.zip                  no rendering: write bootanimation-poxhub.zip next to it
 """
 import argparse, io, os, struct, zipfile, zlib
 from concurrent.futures import ProcessPoolExecutor
-import cairo
 from PIL import Image, ImageChops
-import mark as m
+import mark as m, motion
+from studio import Studio, image
 
 PART_BUDGET = 150 * 1024 * 1024            # POX OS refuses parts over 160 MiB once decoded
 
 
-def draw(size, s, h, lock=False):
-    W, H = size
-    sf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
-    c = cairo.Context(sf)
-    c.set_antialias(cairo.ANTIALIAS_BEST)
-    c.set_source_rgb(*[v / 255 for v in m.NAVY]); c.paint()
-    c.save()
-    c.translate(W / 2, H / 2)
-    k = min(W, H) * .48 / 1390.9            # the mark is 48% of the screen width
-    c.scale(k, k)
-    c.translate(-m.CX + m.RECENTRE * s, -m.CY)
-    c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
-
-    def fill(col, *polys):
-        for p in filter(None, polys):
-            c.move_to(*p[0]); [c.line_to(*q) for q in p[1:]]; c.close_path()
-        c.set_source_rgb(*[v / 255 for v in col]); c.fill()
-    if h[0] > .001: fill(m.MINT, m.bar(531.5, h[0]))
-    if h[1] > .001: fill(m.CORAL, m.bar(803.5, h[1]))
-    if h[2] > .001: fill(m.LIGHT, *m.ring(s, h[2]))
-    c.restore()
-    if lock:                                # quiet open padlock: the bootloader is unlocked
-        c.translate(W / 2, H * .064); c.set_source_rgb(.30, .30, .52); c.set_line_width(3)
-        c.rectangle(-14, 0, 28, 22); c.stroke()
-        c.move_to(-9, 0); c.line_to(-9, -9); c.line_to(-3, -16); c.line_to(6, -16); c.line_to(11, -10); c.stroke()
-    return Image.frombuffer('RGB', size, bytes(sf.get_data()), 'raw', 'BGRX', sf.get_stride(), 1).copy()
+def lock(im):
+    """Quiet open padlock near the top: the bootloader is unlocked."""
+    from PIL import ImageDraw
+    k, (W, H) = 4, im.size; o = Image.new('L', (60 * k, 60 * k)); d = ImageDraw.Draw(o)
+    pt = lambda *p: [((x + 30) * k, (y + 28) * k) for x, y in p]
+    d.line(pt((-14, 0), (14, 0), (14, 22), (-14, 22), (-14, 0), (14, 0)), 255, 3 * k, 'curve')
+    d.line(pt((-9, 0), (-9, -9), (-3, -16), (6, -16), (11, -10)), 255, 3 * k, 'curve')
+    im = im.copy(); im.paste((96, 98, 170), (W // 2 - 30, int(H * .064) - 28), o.resize((60, 60), Image.LANCZOS)); return im
 
 
 def png(im):
@@ -56,20 +39,25 @@ def png(im):
 
 
 def frame(job):
-    size, part, f = job
-    im = draw(size, *m.pose(part, f))
-    # bounding box of everything that is not navy
-    box = ImageChops.difference(im, Image.new('RGB', size, m.NAVY)).getbbox() or (size[0] // 2, size[1] // 2, size[0] // 2 + 2, size[1] // 2 + 2)
+    """Cut away everything that is only background, and pack."""
+    im, bg = job
+    size = im.size
+    box = ImageChops.difference(im, Image.new('RGB', size, bg)).getbbox() or (size[0] // 2, size[1] // 2, size[0] // 2 + 2, size[1] // 2 + 2)
     w, h = box[2] - box[0], box[3] - box[1]
     return png(im.crop(box)), f'{w}x{h}+{box[0]}+{box[1]}', w * h * 4
 
 
-def animation(size, out, seq, files):
+def shots(studio, name, n):
+    for f in range(n):
+        yield image(studio.render(**motion.PARTS[name][0](f)) if name != 'dark' else studio.render(lit=(0,) * 3, glow=(0,) * 3)), m.NAVY
+
+
+def animation(studio, size, out, seq, files):
     bg = '#%02X%02X%02X' % m.NAVY
     parts = []
-    with ProcessPoolExecutor(min(6, os.cpu_count() or 1)) as ex:
+    with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 2)) as ex:
         for name, n in seq:
-            frames, cur, used = list(ex.map(frame, [(size, name, f) for f in range(n)], chunksize=4)), [], 0
+            frames, cur, used = list(ex.map(frame, shots(studio, name, n), chunksize=2)), [], 0
             for fr in frames:
                 if name != 'loop' and used + fr[2] > PART_BUDGET:
                     parts.append((name, cur)); cur, used = [], 0
@@ -78,7 +66,7 @@ def animation(size, out, seq, files):
             parts.append((name, cur))
 
     def write(path, loop_line):
-        desc = f'{size[0]} {size[1]} {m.FPS}\n' + ''.join(
+        desc = f'{size[0]} {size[1]} {motion.FPS}\n' + ''.join(
             f'{loop_line if name in ("loop", "dark") else "c 1 0"} part{i} {bg}\n' for i, (name, _) in enumerate(parts))
         with zipfile.ZipFile(path, 'w', zipfile.ZIP_STORED) as z:
             add = lambda n, d: z.writestr(zipfile.ZipInfo(n, (2009, 1, 1, 0, 0, 0)), d)
@@ -88,6 +76,14 @@ def animation(size, out, seq, files):
                 for j, (data, _, _) in enumerate(fs): add(f'part{i}/{j:04d}.png', data)
         print(f'{path}  {os.path.getsize(path) / 1e6:.2f} MB'); print(desc, end='')
     for file, line in files: write(f'{out}/{file}', line)
+
+
+def hub(path):
+    """POX Hub takes only an animation with an interruptible loop: p where the ROM's copy says c 0."""
+    new = os.path.join(os.path.dirname(path), 'bootanimation-poxhub.zip')
+    with zipfile.ZipFile(path) as a, zipfile.ZipFile(new, 'w', zipfile.ZIP_STORED) as b:
+        for i in a.infolist(): d = a.read(i); b.writestr(i, d.replace(b'\nc 0 0 ', b'\np 0 0 ') if i.filename == 'desc.txt' else d)
+    print(new)
 
 
 MAGIC = 0x58881688
@@ -123,13 +119,15 @@ def logo_bin(stock, out):
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('--size', default='1080x2340'); a.add_argument('--out', default='.'); a.add_argument('--logo-bin')
-    a = a.parse_args(); size = tuple(map(int, a.size.split('x'))); os.makedirs(a.out, exist_ok=True)
-    draw(size, 0, [1, 1, 1]).save(f'{a.out}/logo.png')
-    draw(size, 0, [1, 1, 1], True).save(f'{a.out}/logo-unlocked.png')
+    a.add_argument('--size', default='1080x2340'); a.add_argument('--out', default='.'); a.add_argument('--logo-bin'); a.add_argument('--hub')
+    a = a.parse_args()
+    if a.hub: hub(a.hub); raise SystemExit
+    size = tuple(map(int, a.size.split('x'))); os.makedirs(a.out, exist_ok=True)
+    studio = Studio(size); logo = image(studio.render(**motion.rest()))
+    logo.save(f'{a.out}/logo.png'); lock(logo).save(f'{a.out}/logo-unlocked.png')
     if a.logo_bin: os.makedirs(f'{a.out}/screens', exist_ok=True); logo_bin(a.logo_bin, a.out)
-    # c 0: finish the running pulse, then play the ending. This is the one for a ROM image.
+    # c 0: finish the running turn, then play the ending. This is the one for a ROM image.
     # p 0: POX OS accepts only an interruptible loop for a user-installed animation.
-    animation(size, a.out, (('intro', m.INTRO), ('loop', m.LOOP), ('outro', m.OUTRO)),
-              (('bootanimation.zip', 'c 0 0'), ('bootanimation-poxhub.zip', 'p 0 0')))
-    animation(size, a.out, (('off', 84), ('dark', 1)), (('shutdownanimation.zip', 'p 0 0'),))
+    animation(studio, size, a.out, [(n, motion.PARTS[n][1]) for n in ('intro', 'loop', 'outro')],
+              (('bootanimation.zip', 'c 0 0'),)); hub(f'{a.out}/bootanimation.zip')
+    animation(studio, size, a.out, (('off', motion.OFF), ('dark', 1)), (('shutdownanimation.zip', 'p 0 0'),))
