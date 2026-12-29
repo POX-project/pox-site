@@ -1,27 +1,25 @@
 {
   "name": "POX",
-  "subtitle": "stability and maintenance for old devices, daily drive your old device",
-  "logo": "assets/poxlogo.png",
+  "url": "https://poxproject.netlify.app",
+  "headline": "Daily drive your old device.",
+  "subtitle": "Stability and maintenance for old devices: custom kernels, recoveries, apps and tools that keep them usable every day.",
+  "logo": "assets/logo.svg",
   "navigation": [
     {
-      "label": "Home",
-      "target": "#home"
-    },
-    {
-      "label": "About Us",
-      "target": "#aboutus"
-    },
-    {
       "label": "Devices",
-      "target": "#devices"
+      "target": "devices.html"
     },
     {
       "label": "Projects",
-      "target": "#projects"
+      "target": "projects.html"
+    },
+    {
+      "label": "About",
+      "target": "index.html#aboutus"
     },
     {
       "label": "Maintainers",
-      "target": "#maintainers"
+      "target": "index.html#maintainers"
     }
   ],
   "ctas": {
@@ -30,54 +28,39 @@
       "url": "request.html"
     },
     "donation": {
-      "label": "Donation",
+      "label": "Donate",
       "url": "https://opencollective.com/pox-project"
     }
   },
   "about": {
-    "storyLiner": "well to be honest we started from same spot where we needed features and we couldnt find anyone with those so we decided to make own version of everything so we revivied our devices community , ( its fun we had so much running in unexpected places if you enjoy 69 features come here ) "
+    "storyLiner": "Well, to be honest, we started from the same spot: we needed features and couldn't find anyone who had them. So we decided to make our own version of everything, and we revived our devices' community.",
+    "aside": "It's fun, we've had so much running in unexpected places. If you enjoy 69 features, come here."
   },
   "socials": [
-    { "label": "GitHub", "url": "https://github.com/pox-project" },
-    { "label": "Telegram", "url": "" },
-    { "label": "Twitter", "url": "" },
-    { "label": "Instagram", "url": "" },
-    { "label": "YouTube", "url": "" },
-    { "label": "Discord", "url": "" },
-    { "label": "Mastodon", "url": "" },
-    { "label": "Reddit", "url": "" },
-    { "label": "LinkedIn", "url": "" },
-    { "label": "Open Collective", "url": "https://opencollective.com/pox-project" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/pox-project"
+    },
+    {
+      "label": "Open Collective",
+      "url": "https://opencollective.com/pox-project"
+    },
+    {
+      "label": "Begonia docs",
+      "url": "https://pox-project.github.io/bego-docs/"
+    }
   ],
-  "labels": {
-    "projectPage": "Page",
-    "back": "\u2190 Projects",
-    "github": "GitHub",
-    "phones": "Supported Phones",
-    "tutorial": "Tutorial Step by Step",
-    "notFound": "Project not found.",
-    "features": "Features",
-    "screenshots": "Screenshots",
-    "changelog": "Changelog & Releases",
-    "latestVersion": "Latest Version",
-    "maintainer": "Maintainer",
-    "featuredProjects": "Featured Projects",
-    "latestUpdated": "Latest Updated",
-    "allProjects": "All Projects",
-    "allCategories": "All"
-  },
   "footer": {
     "note": "Built for stability."
   },
   "request": {
-    "title": "Request",
+    "title": "Request a project",
     "subtitle": "Tell us which device or feature you want next. We read every request.",
     "submitLabel": "Send request",
-    "successText": "Request received! Thank you for reaching out.",
-    "fallbackText": "Connecting to Telegram fallback...",
-    "errorText": "Please fill the required fields.",
+    "successText": "Request received. Thank you for reaching out.",
+    "fallbackText": "The form could not be sent, so nothing has reached us yet. You can send the same request on Telegram instead:",
+    "errorText": "Fill in the marked fields, then send again.",
     "submit": {
-      "type": "netlify-form",
       "formName": "request",
       "telegramFallback": "https://t.me/txorav",
       "titlePrefix": "[POX Request]"
@@ -120,8 +103,5 @@
         "required": false
       }
     ]
-  },
-  "picker": {
-    "minProjects": 5
   }
 }

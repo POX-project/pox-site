@@ -23,8 +23,8 @@
       {
         "step": "03",
         "title": "Flash Kernel AnyKernel3 Zip",
-        "instruction": "Flash the Pox Kernel AnyKernel3 zip via ADB sideload or the recovery file manager.",
-        "command": "adb sideload pox-kernel-begonia-onyx.zip"
+        "instruction": "Download the zip for the root method you use from Releases, start sideload in recovery, then send it.",
+        "command": "adb sideload KERNEL.zip"
       },
       {
         "step": "04",
@@ -33,7 +33,7 @@
         "command": "adb reboot"
       }
     ],
-    "image": "assets/projects/pox-begonia-kernel/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Rock Editions Matrix (Granite, Obsidian, Onyx)",
@@ -96,7 +96,14 @@
       "txorav"
     ],
     "featured": true,
-    "category": "Kernel"
+    "category": "Kernel",
+    "notice": "Only for the Redmi Note 8 Pro (begonia, begoniain). Never flash it on another phone. You need an unlocked bootloader, and a backup of boot first.",
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/pox-begonia-kernel/releases"
+      }
+    ]
   },
   {
     "id": "pox-m20lte-kernel",
@@ -121,8 +128,8 @@
       {
         "step": "03",
         "title": "Flash Kernel AnyKernel3 Zip",
-        "instruction": "Flash the Pox M20lte Kernel AnyKernel3 zip via recovery install or ADB sideload.",
-        "command": "adb sideload pox-kernel-m20lte-onyx.zip"
+        "instruction": "Download the zip for the root method you use from Releases, start sideload in recovery, then send it.",
+        "command": "adb sideload KERNEL.zip"
       },
       {
         "step": "04",
@@ -131,7 +138,7 @@
         "command": "adb reboot"
       }
     ],
-    "image": "assets/projects/pox-m20lte-kernel/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Exynos 7885 Tuning",
@@ -151,11 +158,48 @@
       }
     ],
     "screenshots": [],
-    "version": "v2.0.0",
+    "version": "v2.1.3",
     "changelog": [
       {
+        "version": "v2.1.3",
+        "date": "November 2026",
+        "title": "Multicore IRQ Balancing and Zero-Latency I/O",
+        "changes": [
+          "Added multicore IRQ balancing and I/O tuning.",
+          "The installer now deploys the scaler fix for scrcpy and hardware video encoding."
+        ]
+      },
+      {
+        "version": "v2.1.2",
+        "date": "November 2026",
+        "title": "In-App Lag Fixes",
+        "changes": [
+          "Reduced in-app lag through scheduler boost and touch latency tuning.",
+          "Fixed the sensor debug build error and rebased the APatch patch."
+        ]
+      },
+      {
+        "version": "v2.1.1",
+        "date": "November 2026",
+        "title": "Dynamic Frequency Scaling and Installer Fixes",
+        "changes": [
+          "Restored dynamic CPU frequency scaling and fixed the devfreq load average.",
+          "Restored battery safety limits and removed the fsync bypass.",
+          "Fixed recovery and boot installation freezes across variants."
+        ]
+      },
+      {
+        "version": "v2.1.0",
+        "date": "November 2026",
+        "title": "Lag, Charging and Memory Overhaul",
+        "changes": [
+          "Raised the big cluster limit to 2.18GHz.",
+          "Reworked charging speed and RAM management."
+        ]
+      },
+      {
         "version": "v2.0.0",
-        "date": "October 2026",
+        "date": "November 2026",
         "title": "Onyx Production Stable Release for Samsung Galaxy M20",
         "summary": "Major stable release bringing full universal7885 platform optimizations, deep sleep wakelock governor, and KernelSU support.",
         "changes": [
@@ -165,23 +209,20 @@
           "Upstreamed Linux energy-aware scheduler (EAS) tuning for Exynos 7885 big.LITTLE cluster.",
           "Default I/O block scheduler configured to noop flash optimization."
         ]
-      },
-      {
-        "version": "v2.0",
-        "date": "October 2026",
-        "title": "Initial M20lte Bringup",
-        "summary": "Initial port and test bringup on Exynos 7885.",
-        "changes": [
-          "Initial bringup for Samsung Galaxy M20.",
-          "Standard AnyKernel3 recovery packaging support."
-        ]
       }
     ],
     "maintainers": [
       "txorav"
     ],
     "featured": true,
-    "category": "Kernel"
+    "category": "Kernel",
+    "notice": "Only for the Galaxy M20 (m20lte). Never flash it on another phone. You need an unlocked bootloader, and a backup of boot and dtbo first.",
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/pox-m20lte-kernel/releases"
+      }
+    ]
   },
   {
     "id": "pox-kernel-manager",
@@ -196,7 +237,7 @@
         "step": "01",
         "title": "Download APK Release",
         "instruction": "Download the latest Pox Kernel Manager APK from the GitHub releases page.",
-        "command": "adb install pox-kernel-manager-v2.0.0.apk"
+        "command": "adb install -r FILE.apk"
       },
       {
         "step": "02",
@@ -209,7 +250,7 @@
         "instruction": "Choose your desired profile (Balanced, Gaming, or Battery Saver) and manage custom CPU governor parameters."
       }
     ],
-    "image": "assets/projects/pox-kernel-manager/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Dual Mode Operation",
@@ -229,8 +270,17 @@
       }
     ],
     "screenshots": [],
-    "version": "v2.0.0",
+    "version": "v2.0.1",
     "changelog": [
+      {
+        "version": "v2.0.1",
+        "date": "October 2026",
+        "title": "Charging and Calibration Fixes",
+        "changes": [
+          "The charging stop limit is restored after a reboot.",
+          "Fixed a crash in the calibration stress test."
+        ]
+      },
       {
         "version": "v2.0.0",
         "date": "October 2026",
@@ -260,7 +310,13 @@
       "methylphetamine"
     ],
     "featured": true,
-    "category": "Tools"
+    "category": "Tools",
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/pox-kernel-manager/releases"
+      }
+    ]
   },
   {
     "id": "begotorch",
@@ -275,7 +331,7 @@
         "step": "01",
         "title": "Install Begotorch APK",
         "instruction": "Download and install the APK on your Redmi Note 8 Pro running Pox / Begoker Kernel.",
-        "command": "adb install begotorch.apk"
+        "command": "adb install -r begotorch.apk"
       },
       {
         "step": "02",
@@ -288,7 +344,7 @@
         "instruction": "Tap to toggle or long-press the tile to open the hardware intensity slider for the MT6360 PMIC LED driver."
       }
     ],
-    "image": "assets/projects/begotorch/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Native TileService",
@@ -322,7 +378,13 @@
       "txorav"
     ],
     "featured": false,
-    "category": "Tools"
+    "category": "Tools",
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/begotorch/releases"
+      }
+    ]
   },
   {
     "id": "bego-docs",
@@ -347,7 +409,7 @@
         "command": "git clone https://github.com/POX-project/bego-docs.git && cd bego-docs && npx serve ."
       }
     ],
-    "image": "assets/projects/bego-docs/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Comprehensive Flashing Guides",
@@ -381,7 +443,13 @@
       "POX Community"
     ],
     "featured": false,
-    "category": "Docs"
+    "category": "Docs",
+    "links": [
+      {
+        "label": "Read the docs",
+        "url": "https://pox-project.github.io/bego-docs/"
+      }
+    ]
   },
   {
     "id": "pox-begonia-kernel-benchmark",
@@ -394,23 +462,30 @@
     "tutorial": [
       {
         "step": "01",
-        "title": "Connect Device via ADB",
-        "instruction": "Ensure your Redmi Note 8 Pro is connected with ADB debugging enabled.",
+        "title": "Connect the phone",
+        "instruction": "Turn on USB debugging on the Redmi Note 8 Pro and check that adb sees it.",
         "command": "adb devices"
       },
       {
         "step": "02",
-        "title": "Execute Benchmark Suite",
-        "instruction": "Run the benchmark runner script across all kernel subsystems.",
-        "command": "adb shell sh /data/local/tmp/benchmark.sh"
+        "title": "Get the suite",
+        "instruction": "Clone the repository on your computer.",
+        "command": "git clone https://github.com/POX-project/pox-begonia-kernel-benchmark.git && cd pox-begonia-kernel-benchmark"
       },
       {
         "step": "03",
-        "title": "Review Performance Delta",
-        "instruction": "Inspect the generated markdown report with statistical delta comparisons against baseline builds."
+        "title": "Run the benchmark",
+        "instruction": "The script runs from your computer and measures every subsystem over adb.",
+        "command": "./run_benchmark.sh"
+      },
+      {
+        "step": "04",
+        "title": "Compare against stock",
+        "instruction": "Add a baseline to see what changed. The repository ships baselines for stock MIUI 12 and Pox 0.9.",
+        "command": "./run_benchmark.sh --compare baselines/stock_miui12_baseline.json"
       }
     ],
-    "image": "assets/projects/pox-begonia-kernel-benchmark/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Multi-Subsystem Verification Matrix",
@@ -444,7 +519,13 @@
       "txorav"
     ],
     "featured": false,
-    "category": "Tools"
+    "category": "Tools",
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/pox-begonia-kernel-benchmark/releases"
+      }
+    ]
   },
   {
     "id": "android_vendor_redmi_begonia",
@@ -469,7 +550,7 @@
         "command": "source build/envsetup.sh && lunch lineage_begonia-userdebug && mka bacon"
       }
     ],
-    "image": "assets/projects/android_vendor_redmi_begonia/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Canonical LineageOS / AOSP Structure",
@@ -504,7 +585,8 @@
       "methylphetamine"
     ],
     "featured": false,
-    "category": "Vendor"
+    "category": "Vendor",
+    "links": []
   },
   {
     "id": "pox-imei-fixer",
@@ -517,23 +599,36 @@
     "tutorial": [
       {
         "step": "01",
-        "title": "Boot into Custom Recovery",
-        "instruction": "Reboot your device into TWRP or OrangeFox recovery.",
-        "command": "adb reboot recovery"
+        "title": "Get the tool",
+        "instruction": "You need PHP 7.4 or later on Linux or macOS. The Windows binaries are included.",
+        "command": "git clone https://github.com/POX-project/pox-imei-fixer.git && cd pox-imei-fixer"
       },
       {
         "step": "02",
-        "title": "Run IMEI Repair Script",
-        "instruction": "Execute the restoration utility via ADB shell or flash the flashable restoration ZIP.",
-        "command": "adb push fix_imei.sh /tmp/ && adb shell sh /tmp/fix_imei.sh"
+        "title": "Enter your phone's own values",
+        "instruction": "Copy the example config, then fill in the original IMEI numbers from the box or the back of the phone, and the other values the README lists. Never share this file.",
+        "command": "cp config.example.txt config.txt"
       },
       {
         "step": "03",
-        "title": "Reboot & Confirm Baseband",
-        "instruction": "Reboot to system and verify that your Baseband Version and IMEI numbers are correctly populated under Settings."
+        "title": "Build your repair zip",
+        "instruction": "On Windows, run mtk_imei.cmd instead. The zip lands in the out folder.",
+        "command": "./mtk_imei.sh"
+      },
+      {
+        "step": "04",
+        "title": "Flash it in recovery",
+        "instruction": "Start sideload in TWRP or OrangeFox. The installer backs up the modem partitions to /sdcard/Pox_Backups first.",
+        "command": "adb sideload out/pox_imei_fixer-begonia.zip"
+      },
+      {
+        "step": "05",
+        "title": "Reboot and check",
+        "instruction": "Check the baseband version and both IMEI numbers in Settings.",
+        "command": "adb reboot"
       }
     ],
-    "image": "assets/projects/pox-imei-fixer/cover.png",
+    "image": "",
     "features": [
       {
         "title": "NVRAM & NVDATA Restoration",
@@ -567,7 +662,14 @@
       "txorav"
     ],
     "featured": false,
-    "category": "Tools"
+    "category": "Tools",
+    "notice": "Only for the Redmi Note 8 Pro (begonia), and only to restore the phone's own original IMEI. Back up nvram and nvdata before you run it.",
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/pox-imei-fixer/releases"
+      }
+    ]
   },
   {
     "id": "orangefox-begonia-build",
@@ -597,7 +699,7 @@
         "command": "fastboot reboot recovery"
       }
     ],
-    "image": "assets/projects/orangefox-begonia-build/cover.png",
+    "image": "",
     "features": [
       {
         "title": "OrangeFox 12.1 Minimal Manifest",
@@ -613,10 +715,18 @@
       }
     ],
     "screenshots": [],
-    "version": "orangefox-r12.0-begonia",
+    "version": "R12.1",
     "changelog": [
       {
-        "version": "orangefox-r12.0-begonia",
+        "version": "R12.1",
+        "date": "October 2026",
+        "title": "Unified Device Tree Build",
+        "changes": [
+          "Builds from the POX-project OrangeFox device tree by default."
+        ]
+      },
+      {
+        "version": "R12.0",
         "date": "October 2026",
         "title": "Official OrangeFox R12.0 Begonia Release",
         "summary": "Automated GitHub Actions build producing verified OrangeFox recovery for Redmi Note 8 Pro.",
@@ -632,7 +742,14 @@
       "methylphetamine"
     ],
     "featured": false,
-    "category": "Recovery"
+    "category": "Recovery",
+    "notice": "Only for the Redmi Note 8 Pro (begonia). Never flash it on another phone. You need an unlocked bootloader, and a backup of your current recovery first.",
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/orangefox-begonia-build/releases"
+      }
+    ]
   },
   {
     "id": "device_xiaomi_begonia-orangefox",
@@ -662,7 +779,7 @@
         "command": "mka recoveryimage"
       }
     ],
-    "image": "assets/projects/device_xiaomi_begonia-orangefox/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Unified Begonia & Begoniain Hardware Target",
@@ -696,7 +813,8 @@
       "txorav"
     ],
     "featured": false,
-    "category": "Recovery"
+    "category": "Recovery",
+    "links": []
   },
   {
     "id": "CloniX",
@@ -704,14 +822,14 @@
     "description": "True multi-instance app cloning framework for Android 9+ (API 28–36) that clones installed apps into real APK installs with independent Linux UIDs, SELinux domains, and isolated storage sandboxes.",
     "github": "https://github.com/POX-project/CloniX",
     "supportedPhones": [
-      "Generic (Any Android Device)"
+      "Any Android phone (generic)"
     ],
     "tutorial": [
       {
         "step": "01",
         "title": "Install CloniX APK",
         "instruction": "Download and install the latest CloniX release on any Android device running Android 9 or higher.",
-        "command": "adb install CloniX-release.apk"
+        "command": "adb install -r FILE.apk"
       },
       {
         "step": "02",
@@ -729,7 +847,7 @@
         "instruction": "Install the cloned APK. Each clone runs with its own Linux UID, isolated data storage, and separate app credentials."
       }
     ],
-    "image": "assets/projects/CloniX/cover.png",
+    "image": "",
     "features": [
       {
         "title": "True First-Class OS Citizen",
@@ -768,7 +886,13 @@
       "txorav"
     ],
     "featured": true,
-    "category": "Tools"
+    "category": "Tools",
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/CloniX/releases"
+      }
+    ]
   },
   {
     "id": "commix",
@@ -776,14 +900,14 @@
     "description": "Professional cinema camera and computational photography suite built in native Jetpack Compose and C++20 Aether NDK with direct OEM Camera HAL3 access for Android 9+ (API 28–35).",
     "github": "https://github.com/POX-project/commix",
     "supportedPhones": [
-      "Generic (Any Android Device)"
+      "Any Android phone (generic)"
     ],
     "tutorial": [
       {
         "step": "01",
         "title": "Install Commix APK",
         "instruction": "Download and install the Commix Pro Camera APK on any Android 9+ device.",
-        "command": "adb install commix-release.apk"
+        "command": "adb install -r FILE.apk"
       },
       {
         "step": "02",
@@ -801,7 +925,7 @@
         "instruction": "Record high-bitrate 4K video or capture 14-bit uncompressed RAW DNG stills."
       }
     ],
-    "image": "assets/projects/commix/cover.png",
+    "image": "",
     "features": [
       {
         "title": "C++20 Aether SIMD DSP Engine",
@@ -841,7 +965,13 @@
       "methylphetamine"
     ],
     "featured": true,
-    "category": "Tools"
+    "category": "Tools",
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/commix/releases"
+      }
+    ]
   },
   {
     "id": "toolbox",
@@ -849,14 +979,14 @@
     "description": "A comprehensive Android system utilities, hardware diagnostics, and device management suite designed for custom ROMs, kernels, and everyday power users.",
     "github": "https://github.com/POX-project/toolbox",
     "supportedPhones": [
-      "Generic (Any Android Device)"
+      "Any Android phone (generic)"
     ],
     "tutorial": [
       {
         "step": "01",
         "title": "Download and Install APK",
         "instruction": "Grab the latest release from the repository or project releases page.",
-        "command": "adb install pox-toolbox-release.apk"
+        "command": "adb install -r toolbox.apk"
       },
       {
         "step": "02",
@@ -869,7 +999,7 @@
         "instruction": "Configure power tweaks, monitor thermal throttles, or export full diagnostic logs for support."
       }
     ],
-    "image": "assets/projects/toolbox/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Hardware Sensor Auditing",
@@ -914,22 +1044,28 @@
       "methylphetamine"
     ],
     "featured": false,
-    "category": "Tools"
+    "category": "Tools",
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/toolbox/releases"
+      }
+    ]
   },
   {
     "id": "disland",
-    "name": "Smart Island (Dynamic Island)",
+    "name": "Disland",
     "description": "A lightweight, privacy-first Android overlay that turns notifications, calls, media playback, battery states, timers, stopwatches, and system activities into a floating glanceable Dynamic Island.",
     "github": "https://github.com/POX-project/disland",
     "supportedPhones": [
-      "Generic (Any Android Device)"
+      "Any Android phone (generic)"
     ],
     "tutorial": [
       {
         "step": "01",
-        "title": "Install Smart Island APK",
+        "title": "Install the APK",
         "instruction": "Download the APK from the project release page and install it on your device.",
-        "command": "adb install smart-island-v7.0.0.apk"
+        "command": "adb install -r FILE.apk"
       },
       {
         "step": "02",
@@ -942,7 +1078,7 @@
         "instruction": "Adjust island width, height, notch offset, and enable interactive gesture controls."
       }
     ],
-    "image": "assets/projects/disland/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Glanceable Floating Capsule",
@@ -950,7 +1086,7 @@
       },
       {
         "title": "Privacy-First Architecture",
-        "text": "Zero telemetry and no network permissions required; all notification parsing is done locally in-memory."
+        "text": "Notifications are parsed on the phone, in memory. The app does ask for network permission, which its README says is used only for opt-in release checks."
       },
       {
         "title": "Universal Camera Cutout Calibration",
@@ -958,8 +1094,19 @@
       }
     ],
     "screenshots": [],
-    "version": "v7.0.0",
+    "version": "v10.0.0",
     "changelog": [
+      {
+        "version": "v10.0.0",
+        "date": "December 2026",
+        "title": "Smart Island is now Disland",
+        "summary": "A new name, icon and app ID, and a new interface built around the live island.",
+        "changes": [
+          "The app has a new ID, so it installs next to Smart Island. Permissions and settings have to be set up again.",
+          "Touching anywhere outside an open island closes it, and the touch reaches the app underneath.",
+          "The app is now one canvas with the live island on it. Drag the island to place it and pull its dots to resize it."
+        ]
+      },
       {
         "version": "v7.0.0",
         "date": "October 2026",
@@ -988,7 +1135,17 @@
       "POX Community"
     ],
     "featured": false,
-    "category": "Overlay"
+    "category": "Overlay",
+    "credit": {
+      "label": "Based on Smart Island by Animesh Gupta (GPLv3)",
+      "url": "https://github.com/agupta07505/SmartIsland"
+    },
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/disland/releases"
+      }
+    ]
   },
   {
     "id": "android-test-suite",
@@ -996,7 +1153,7 @@
     "description": "An automated, asynchronous Android hardware and subsystem diagnostic audit suite with a rich interactive terminal interface (Textual) and headless CI/CLI execution modes.",
     "github": "https://github.com/POX-project/android-test-suite",
     "supportedPhones": [
-      "Generic (Any Android Device)"
+      "Any Android phone (generic)"
     ],
     "tutorial": [
       {
@@ -1015,10 +1172,16 @@
         "step": "03",
         "title": "Launch Interactive Test Suite",
         "instruction": "Connect your device via ADB and launch the terminal UI audit runner.",
-        "command": "python -m tsf.app"
+        "command": "python3 main.py"
+      },
+      {
+        "step": "04",
+        "title": "Run it unattended",
+        "instruction": "Headless mode is made for scripts and CI.",
+        "command": "python3 main.py --headless"
       }
     ],
-    "image": "assets/projects/android-test-suite/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Asynchronous Subsystem Auditing",
@@ -1053,7 +1216,13 @@
       "POX Community"
     ],
     "featured": false,
-    "category": "Tools"
+    "category": "Tools",
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/android-test-suite/releases"
+      }
+    ]
   },
   {
     "id": "bootanimation-tool",
@@ -1061,7 +1230,7 @@
     "description": "A powerful, rootless generator and packager that converts animated GIFs into Android bootanimation.zip animations for any phone resolution and packages them into recovery-flashable ZIPs.",
     "github": "https://github.com/POX-project/bootanimation-tool",
     "supportedPhones": [
-      "Generic (Any Android Device)"
+      "Any Android phone (generic)"
     ],
     "tutorial": [
       {
@@ -1074,16 +1243,15 @@
         "step": "02",
         "title": "Convert GIF to Bootanimation",
         "instruction": "Run the tool pointing to your source GIF image and desired display resolution.",
-        "command": "python bootanim.py --input animation.gif --width 1080 --height 2340 --fps 60"
+        "command": "python3 main.py -i animation.gif -w 1080 -H 2340 --fps 60"
       },
       {
         "step": "03",
         "title": "Flash Generated Package",
-        "instruction": "Flash the output bootanimation-flashable.zip in recovery or push directly with root.",
-        "command": "adb sideload bootanimation-flashable.zip"
+        "instruction": "Flash the zip the tool made in any custom recovery. It backs up your old animation first."
       }
     ],
-    "image": "assets/projects/bootanimation-tool/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Resolution & FPS Rescaling",
@@ -1117,7 +1285,13 @@
       "txorav"
     ],
     "featured": false,
-    "category": "Tools"
+    "category": "Tools",
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/bootanimation-tool/releases"
+      }
+    ]
   },
   {
     "id": "romtool",
@@ -1125,29 +1299,35 @@
     "description": "A high-performance, modular Android ROM unpacker and repacker written in Go, designed for modern Android custom ROMs (Android 10 - 16+), supporting both Dynamic Partitions and Non-Dynamic Partitions.",
     "github": "https://github.com/POX-project/romtool",
     "supportedPhones": [
-      "Generic (Any Android Device)"
+      "Any Android phone (generic)"
     ],
     "tutorial": [
       {
         "step": "01",
-        "title": "Download romtool Binary",
-        "instruction": "Download the compiled binary for your operating system or compile from source with Go.",
-        "command": "git clone https://github.com/POX-project/romtool.git && cd romtool && go build"
+        "title": "Get the tool",
+        "instruction": "Clone the repository. You need Go 1.22 or later to build it.",
+        "command": "git clone https://github.com/POX-project/romtool.git && cd romtool && ./build.sh"
       },
       {
         "step": "02",
-        "title": "Unpack ROM or Super Partition",
-        "instruction": "Extract all system, vendor, and product images from a ROM zip or super.img.",
-        "command": "./romtool unpack --input super.img --output extracted/"
+        "title": "Open a ROM as a project",
+        "instruction": "Point it at the ROM zip and pick a folder to work in.",
+        "command": "./run.sh init -rom rom.zip -dir ./projects/my_rom"
       },
       {
         "step": "03",
-        "title": "Repack Custom ROM",
-        "instruction": "Repack modified partition images back into a clean flashable package.",
-        "command": "./romtool repack --input extracted/ --output custom-rom.zip"
+        "title": "Unpack it",
+        "instruction": "Unpacks every partition. Edit the files, then check what you changed with ./run.sh check.",
+        "command": "./run.sh unpack-all -project ./projects/my_rom"
+      },
+      {
+        "step": "04",
+        "title": "Repack your changes",
+        "instruction": "Only the parts you changed are packed again, and partition sizes are recalculated.",
+        "command": "./run.sh repack -project ./projects/my_rom"
       }
     ],
-    "image": "assets/projects/romtool/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Native Go Speed",
@@ -1182,7 +1362,13 @@
       "methylphetamine"
     ],
     "featured": false,
-    "category": "Tools"
+    "category": "Tools",
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/romtool/releases"
+      }
+    ]
   },
   {
     "id": "poxlogsdumper",
@@ -1190,7 +1376,7 @@
     "description": "Universal custom recovery diagnostic log dumper and troubleshooting collector for all Android devices.",
     "github": "https://github.com/POX-project/poxlogsdumper",
     "supportedPhones": [
-      "Generic (Any Android Device)"
+      "Any Android phone (generic)"
     ],
     "tutorial": [
       {
@@ -1203,16 +1389,16 @@
         "step": "02",
         "title": "Flash Logs Dumper ZIP",
         "instruction": "Flash the flashable logs dumper ZIP or execute the collector script via ADB.",
-        "command": "adb sideload poxlogsdumper-v2.0.zip"
+        "command": "adb sideload poxlogsdumper.zip"
       },
       {
         "step": "03",
         "title": "Retrieve Packaged Archive",
-        "instruction": "Pull the created diagnostic tarball from your device storage to share with developers.",
-        "command": "adb pull /sdcard/POX_Logs_Archive.tar.gz"
+        "instruction": "The archive is named after the date, such as logs261003.zip. The recovery screen shows the path. Find it, then copy it with adb pull.",
+        "command": "adb shell ls '/sdcard/logs*.zip'"
       }
     ],
-    "image": "assets/projects/poxlogsdumper/cover.png",
+    "image": "",
     "features": [
       {
         "title": "Complete Recovery Log Dump",
@@ -1255,6 +1441,12 @@
       "txorav"
     ],
     "featured": false,
-    "category": "Tools"
+    "category": "Tools",
+    "links": [
+      {
+        "label": "Releases",
+        "url": "https://github.com/POX-project/poxlogsdumper/releases"
+      }
+    ]
   }
 ]

@@ -2,16 +2,19 @@
   {
     "name": "Redmi Note 8 Pro",
     "manufacturer": "Xiaomi",
-    "codename": "begonia"
+    "codename": "begonia",
+    "hardware": "MediaTek Helio G90T"
   },
   {
     "name": "Galaxy M20",
     "manufacturer": "Samsung",
-    "codename": "m20lte"
+    "codename": "m20lte",
+    "hardware": "Exynos 7885"
   },
   {
-    "name": "Generic (Any Android Device)",
+    "name": "Any Android phone",
     "manufacturer": "Universal",
-    "codename": "generic"
+    "codename": "generic",
+    "hardware": "The minimum Android version depends on the project"
   }
 ]

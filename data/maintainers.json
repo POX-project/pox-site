@@ -4,9 +4,18 @@
     "image": "assets/maintainers/txor.png",
     "description": "well TXO R with you passionate person about open source and building apps and business solutions and doing roms for my phones , ( me cook everyday ) ",
     "socials": [
-      { "label": "GitHub", "url": "https://github.com/txorav" },
-      { "label": "Telegram", "url": "https://t.me/txorav" },
-      { "label": "POX Project", "url": "https://github.com/POX-project" }
+      {
+        "label": "GitHub",
+        "url": "https://github.com/txorav"
+      },
+      {
+        "label": "Telegram",
+        "url": "https://t.me/txorav"
+      },
+      {
+        "label": "POX Project",
+        "url": "https://github.com/POX-project"
+      }
     ]
   },
   {
@@ -14,18 +23,33 @@
     "image": "assets/maintainers/metho.jpg",
     "description": "well spatial drugs addict no one can imagine , runs 69 sessions and project at the same time , lives off 69g of coffee , if you found him not cooking let me know ( you will never ) by TXO R",
     "socials": [
-      { "label": "GitHub", "url": "https://github.com/methylphetamine" },
-      { "label": "Telegram", "url": "https://t.me/methylphetamine" },
-      { "label": "Instagram", "url": "https://www.instagram.com/methylphetamine" }
+      {
+        "label": "GitHub",
+        "url": "https://github.com/methylphetamine"
+      },
+      {
+        "label": "Telegram",
+        "url": "https://t.me/methylphetamine"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/methylphetamine"
+      }
     ]
   },
   {
     "name": "POX Community",
-    "image": "assets/maintainers/poxlogo.png",
+    "image": "assets/logo.svg",
     "description": "Community contributors helping with device testing, diagnostic logs, documentation, and troubleshooting guides.",
     "socials": [
-      { "label": "GitHub", "url": "https://github.com/POX-project" },
-      { "label": "Docs", "url": "https://poxproject.netlify.app/" }
+      {
+        "label": "GitHub",
+        "url": "https://github.com/POX-project"
+      },
+      {
+        "label": "Docs",
+        "url": "https://pox-project.github.io/bego-docs/"
+      }
     ]
   }
 ]
