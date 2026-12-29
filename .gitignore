@@ -3,3 +3,5 @@ node_modules/
 .netlify/
 .env
 .env.*
+__pycache__/
+*.bin
