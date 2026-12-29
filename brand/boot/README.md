@@ -17,10 +17,10 @@ python3 check.py stock.bin out
 |---|---|
 | `logo.bin` | `fastboot flash logo logo.bin`. Unlocked bootloader only: the certificates no longer match the pictures. |
 | `bootanimation.zip`, `shutdownanimation.zip` | `/product/media/` in the ROM image |
-| `bootanimation-poxhub.zip` | Installing through POX Hub, which only accepts an interruptible loop. From the ready-made one: `build.py --hub dist/bootanimation.zip` |
+| `bootanimation-poxhub.zip` | Installing through POX Hub, which only accepts an interruptible loop. From the ready-made one: `build.py --hub out/bootanimation.zip` |
 
 `studio.py` renders the mark (light, bevels, glow), `motion.py` moves it, `screens.py` draws the 60 bootloader pictures.
 
 **Fastboot text.** `lk_text.py` changes the words the bootloader itself prints, in a copy of your own `lk` dump. Nothing here flashes it, and it has not been tried on a phone: a bad `lk` stops the phone before fastboot. Read the note at the top of the file first.
 
-`logo.bin` is not kept here because it is built from your own phone's partition. Font: Kode Mono, SIL OFL 1.1.
+`preview.mp4` shows the start-up and shutdown animations. The zips are not kept here (24 MB); `logo.bin` is not either, because it is built from your own phone's partition. Font: Kode Mono, SIL OFL 1.1.
