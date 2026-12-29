@@ -62,14 +62,15 @@ def shapes():
 
 SPLASH = f'''<?xml version="1.0"?>
 <!-- POX splash for OrangeFox: the boot picture in logo.bin, so power on > recovery has no jump.
-     Begonia's build moves the interface 80 px down (TW_Y_OFFSET); the -34 puts the mark back in the true centre. -->
+     Begonia's build moves the interface 80 px down (TW_Y_OFFSET); -41 and scale 2.07 undo that and the
+     slight shrink that comes with it. -->
 <recovery>
 	<details>
 		<resolution width="1080" h="1920"/>
 		<themeversion>3</themeversion>
 	</details>
 	<resources>
-		<image name="splash_logo" filename="SVG/Logos/logo_o.svg" retainaspect="1" scale="2.0"/>
+		<image name="splash_logo" filename="SVG/Logos/logo_o.svg" retainaspect="1" scale="2.07"/>
 		<font name="of" filename="KodeMono-Bold.ttf" size="44"/>
 	</resources>
 	<variables>
@@ -80,7 +81,7 @@ SPLASH = f'''<?xml version="1.0"?>
 			<background color="{NAVY}"/>
 			<image>
 				<image resource="splash_logo"/>
-				<placement x="540" y="%center_y%-34" placement="4"/>
+				<placement x="540" y="%center_y%-41" placement="4"/>
 			</image>
 			<text style="menu_text">
 				<placement x="540" y="%name_y%" placement="4"/>
